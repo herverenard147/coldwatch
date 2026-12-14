@@ -18,11 +18,17 @@ Limits, stated plainly: the owner is the registering address, with no transfer o
 gno test -v .   # 4 tests
 ```
 
-## Deploy
-Replace the address in `gnomod.toml` with your own `g1...` address, then:
+## Live deployment (Gno testnet onyx-1)
+- Package path: `gno.land/r/g17lcc6f6kzlzgc9y6c67fa6357qmmg2phhwzsk6/coldwatch`
+- Deployed in block 1859965 on `onyx-1`, transaction hash `dirbMOzT1gTsJcb+CPiGVi3lS4mL/Hih0wwczzEk8PE=`.
+- Check it yourself: `gnokey query vm/qeval -remote https://rpc.onyx.testnets.gno.land:443 -data 'gno.land/r/g17lcc6f6kzlzgc9y6c67fa6357qmmg2phhwzsk6/coldwatch.Render("")'`
+- Mainnet: not deployed. Mainnet needs unlocked GNOT for gas and a storage deposit.
+
+## Deploy your own copy
+Replace the address in `gnomod.toml` with your own `g1...` address, then (the deployment needs about 11.5 million gas, so ask for 13 million):
 ```
 gnokey maketx addpkg -pkgpath "gno.land/r/<your-g1-address>/coldwatch" -pkgdir . \
-  -gas-fee 5000ugnot -gas-wanted 5000000 -chainid <chain-id> -remote <rpc> <key-name>
+  -gas-fee 13000ugnot -gas-wanted 13000000 -broadcast -chainid <chain-id> -remote <rpc> <key-name>
 ```
 Testnet: `onyx-1`, `https://rpc.onyx.testnets.gno.land:443`. Mainnet: `gnoland-1`, `https://rpc.gno.land:443`.
 
